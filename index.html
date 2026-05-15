@@ -360,6 +360,7 @@ function startTimer(){
 function stopTimer(){
 
   clearInterval(timerInterval);
+  timerInterval = null;
 
   roundTimeMs=Date.now()-startMs;elapsedMs=roundTimeMs;
 
@@ -375,7 +376,10 @@ function stopTimer(){
 
 function resetTimer(){
 
-  clearInterval(timerInterval);elapsedMs=0;roundTimeMs=null;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  elapsedMs=0;
+  roundTimeMs=null;
 
   document.getElementById("watch-label").textContent="Stopwatch";
 
